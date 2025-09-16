@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	ERROR_DIFFERENT_WORD_LENGTH = "Длина введеного слова не совпдает с загаданным"	
+	ERROR_DIFFERENT_WORD_LENGTH = "Длина введеного слова не совпадает с загаданным"	
 )
 
 func GameTestWon(word []rune) string {
