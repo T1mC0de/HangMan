@@ -21,7 +21,7 @@ func main() {
 			fmt.Println(domain.GameTestLost(result))
 		}
 	case 1:
-		fmt.Println("Interactive mode is not implemented yet")
+		application.StartInteractiveGame()
 	default:
 		fmt.Printf("Invalid number of arguments. Expected 2 or 0, got %d\n", len(os.Args)-1)
 	}

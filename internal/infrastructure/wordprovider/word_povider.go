@@ -1,4 +1,3 @@
-// wordprovider/wordprovider.go
 package wordprovider
 
 import (
@@ -6,10 +5,19 @@ import (
 	"gitlab.education.tbank.ru/backend-academy-go-2025/homeworks/hw1-hangman/pkg/wordslist"
 )
 
-func ProvideRandomCategory() string {
+func ProvideCategories() []string {
 	keys := make([]string, 0, len(wordslist.WordsList))
 	for key := range wordslist.WordsList{
 		keys = append(keys, key)
 	}
+	return keys
+}
+
+func ProvideRandomAttempts() int {
+	return rand.Intn(7) + 4
+}
+
+func ProvideRandomCategory() string {
+	keys := ProvideCategories()
 	return keys[rand.Intn(len(keys))]
 }
