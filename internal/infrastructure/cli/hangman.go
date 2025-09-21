@@ -1,5 +1,7 @@
 package cli
 
+import "fmt"
+
 var HangmanStages = []string{
 `
 
@@ -7,7 +9,7 @@ var HangmanStages = []string{
         
         
         
-        |
+    |
 =========`,
 `
     
@@ -55,7 +57,7 @@ var HangmanStages = []string{
         |
         |
         |
-        |
+    |
 =========`,
 
 `
@@ -65,7 +67,7 @@ var HangmanStages = []string{
         |
         |
         |
-		|
+	    |
 =========`,
 `
     +---+
@@ -74,7 +76,7 @@ var HangmanStages = []string{
     |   |
         |
         |
-		|
+	|
 =========`,
 `
     +---+
@@ -83,7 +85,7 @@ var HangmanStages = []string{
     |\  |
         |
         |
-		|
+	|
 =========`,
 `
     +---+
@@ -92,7 +94,7 @@ var HangmanStages = []string{
    /|\  |
         |
         |
-		|
+	|
 =========`,
 `
     +---+
@@ -101,7 +103,7 @@ var HangmanStages = []string{
    /|\  |
     |   |
         |
-		|
+	    |
 =========`,
 `
     +---+
@@ -110,7 +112,7 @@ var HangmanStages = []string{
    /|\  |
     |   |
    /    |
-		|
+	    |
 =========`,
 `
     +---+
@@ -119,7 +121,12 @@ var HangmanStages = []string{
    /|\  |
     |   |
    / \  |
-		|
+	    |
 =========`,
+}
+
+func DrawHangman(attempt int){
+    fmt.Print("\0338")
+    fmt.Println(HangmanStages[attempt])
 }
 

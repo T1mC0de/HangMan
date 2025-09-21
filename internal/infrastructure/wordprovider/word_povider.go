@@ -21,3 +21,8 @@ func ProvideRandomCategory() string {
 	keys := ProvideCategories()
 	return keys[rand.Intn(len(keys))]
 }
+
+func ProvideRandomWord(category string) string{
+	n := len(wordslist.WordsList[category])
+	return wordslist.WordsList[category][rand.Intn(n)]
+}

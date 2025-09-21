@@ -5,7 +5,7 @@ import (
 )
 
 const (
-	ERROR_DIFFERENT_WORD_LENGTH = "Длина введеного слова не совпадает с загаданным"	
+	ERROR_DIFFERENT_WORD_LENGTH = "длина введеного слова не совпадает с загаданным"	
 	AMOUNT_OF_SETTINGS = 2
 )
 
