@@ -13,6 +13,8 @@ import (
 const (
 	MessageChooseCategory = "Выберите категорию из которой будет слово или нажмите ENTER для выбора случайной категории: "
 	MessageChooseAttempts = "Выберите количество попыток (от 1 до 10): "
+	MessageAttemptsLeft = "Осталось попыток: "
+	MessageCategoryChosen = "Тема: "
 )
 
 // --- Публичные функции ---
@@ -27,15 +29,20 @@ func ChooseCategory() string {
 		if isValidCategory(input) {
 			if (input == "") {
 				input = strings.ToUpper(wordprovider.ProvideRandomCategory()) // Здесь можно заменить на реальный случайный выбор
-				fmt.Println("\033[K","\0338", input)
+				fmt.Print("\033[K")
 			}
 			fmt.Print("\033[1B")
 			fmt.Print("\033[K")
-			fmt.Print("\033[1A")
+			fmt.Print("\033[1B")
+			fmt.Print("\033[K")
+			fmt.Print("\033[1B")
+			fmt.Print("\033[K")
+			fmt.Print("\033[4A")
+			fmt.Print("\033[K", MessageCategoryChosen, input, "\n")
 			return input
 		}
 		fmt.Print("Некорректная категория, попробуйте снова или нажмите ENTER для выбора случайной категории.")
-		fmt.Print("\nДоступные категории:", strings.Join(wordprovider.ProvideCategories(), ", "))
+		fmt.Print("\nДоступные категории: ", strings.Join(wordprovider.ProvideCategories(), ", "))
 		fmt.Print("\0338")
 		fmt.Print("\033[K")
 	}
@@ -52,14 +59,21 @@ func ChooseAttempts() int {
 
 		if attempts := parseAttempts(input); attempts > 0 {
 			if input == "" {
-				fmt.Println("\033[K","\0338", attempts)
+				fmt.Print("\033[K","\0338", attempts)
+			} else {
+				fmt.Print("\033[K","\0338", input)
 			}
 			return attempts
 		}
-		fmt.Println("Некорректное значение, введите число от 1 до 10 или нажмите ENTER для выбора случайного количества попыток (4 - 10).")
+		fmt.Print("Некорректное значение, введите число от 1 до 10 или нажмите ENTER для выбора случайного количества попыток (4 - 10).")
 		fmt.Print("\0338")
 		fmt.Print("\033[K")
 	}
+}
+
+func AttemptsLeftMessage(attempts int) {
+	fmt.Print("\r\033[K")
+	fmt.Print(MessageAttemptsLeft, "\0337", attempts)
 }
 
 // --- Внутренние хелперы ---

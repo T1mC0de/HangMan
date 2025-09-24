@@ -2,6 +2,7 @@ package wordprovider
 
 import (
 	"math/rand"
+	"sort"
 	"gitlab.education.tbank.ru/backend-academy-go-2025/homeworks/hw1-hangman/pkg/wordslist"
 )
 
@@ -10,6 +11,7 @@ func ProvideCategories() []string {
 	for key := range wordslist.WordsList{
 		keys = append(keys, key)
 	}
+	sort.Strings(keys)
 	return keys
 }
 

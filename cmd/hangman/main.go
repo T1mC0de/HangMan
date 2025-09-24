@@ -8,6 +8,8 @@ import (
 )
 
 func main() {
+	fmt.Print("\033c")
+	
 	switch len(os.Args){
 	case 3:
 		err := application.CheckLengthWord([]rune(os.Args[1]), []rune(os.Args[2]))

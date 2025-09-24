@@ -96,7 +96,7 @@ var hangmanStages = []string{
 func DrawHangman(attempt int) []string{
     switch attempt{
     case 1:
-        return []string{hangmanStages[0], hangmanStages[10]}
+        return []string{hangmanStages[2], hangmanStages[10]}
     case 2:
         return []string{hangmanStages[0], hangmanStages[6], hangmanStages[10]}
     case 3:
