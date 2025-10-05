@@ -18,7 +18,7 @@ const (
 )
 
 // --- Публичные функции ---
-// ChooseCategory запрашивает у пользователя категорию и возвращает её.
+// ChooseCategory запрашивает у пользователя категорию и возвращает её
 func ChooseCategory() string {
 	reader := bufio.NewReader(os.Stdin)
 
